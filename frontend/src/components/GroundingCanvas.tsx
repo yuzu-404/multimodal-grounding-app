@@ -1,5 +1,6 @@
 "use client";
 
+import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 
 export type Box = {
@@ -30,6 +31,7 @@ export default function GroundingCanvas({ preview, boxes }: { preview: string; b
             setActiveBox(null);
           }}
         />
+        {visible ? <Eye size={16} aria-hidden="true" /> : <EyeOff size={16} aria-hidden="true" />}
         Show bounding boxes
       </label>
       <div className="relative">

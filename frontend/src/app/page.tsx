@@ -1,5 +1,6 @@
 "use client";
 
+import { ScanLine, Upload } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import GroundingCanvas, { type Box } from "@/components/GroundingCanvas";
 import MediaUploader from "@/components/MediaUploader";
@@ -96,7 +97,10 @@ export default function Home() {
             if (file) chooseImage(file);
           }}
         >
-          {image ? image.name : "Drop a PNG or JPEG here, or choose a file."}
+          <span className="flex items-center gap-2">
+            <Upload size={16} aria-hidden="true" />
+            {image ? image.name : "Drop a PNG or JPEG here, or choose a file."}
+          </span>
           <input
             className="sr-only"
             type="file"
@@ -133,9 +137,10 @@ export default function Home() {
           )}
         </div>
         <button
-          className="rounded bg-blue-700 px-4 py-2 text-white disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded bg-blue-700 px-4 py-2 text-white disabled:opacity-50"
           disabled={!image || running || micBusy}
         >
+          <ScanLine size={16} aria-hidden="true" />
           {running ? "Analyzing…" : "Analyze"}
         </button>
       </form>

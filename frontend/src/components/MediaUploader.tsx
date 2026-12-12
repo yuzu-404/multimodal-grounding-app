@@ -1,5 +1,6 @@
 "use client";
 
+import { Mic, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 type Props = {
@@ -109,10 +110,11 @@ export default function MediaUploader({ disabled, onBusyChange, onRecording, onE
   return (
     <button
       type="button"
-      className="rounded border px-3 py-2 disabled:opacity-50"
+      className="inline-flex items-center gap-2 rounded border px-3 py-2 disabled:opacity-50"
       disabled={disabled || waiting}
       onClick={toggleRecording}
     >
+      {recording ? <Square size={16} aria-hidden="true" /> : <Mic size={16} aria-hidden="true" />}
       {waiting ? "Please wait…" : recording ? `Stop recording · ${seconds}s` : "Record audio"}
     </button>
   );
